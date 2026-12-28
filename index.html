@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Background Test</title>
+<style>
+  * { box-sizing:border-box; user-select:none; }
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#06070b; touch-action:none; }
+  canvas { display:block; width:100vw; height:100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="background.js"></script>
+<script>
+  const c = document.getElementById('c');
+  const ctx = c.getContext('2d');
+  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  let camX = 0;
+  function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    drawBackground(ctx, c, camX);
+    camX += 2;
+    if (camX > 3000) camX = 0;
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
