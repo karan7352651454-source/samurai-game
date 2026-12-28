@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Background Test</title>
+<title>Samurai Game</title>
 <style>
-  * { box-sizing:border-box; user-select:none; }
+  * { box-sizing:border-box; user-select:none; -webkit-user-select:none; }
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#06070b; touch-action:none; }
   canvas { display:block; width:100vw; height:100vh; }
+  .ctrl { position:fixed; bottom:12px; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-end; padding:0 14px; z-index:10; }
+  .move-group, .action-group { display:flex; gap:10px; }
+  .btn { width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.14); color:#fff; font-size:20px; border:1.5px solid rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center; }
+  #jumpBtn { width:56px; height:56px; background:rgba(0,229,255,0.25); border-color:#00e5ff; }
+  #atkBtn { width:62px; height:62px; background:rgba(255,50,50,0.4); border-color:#ff1744; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div class="ctrl">
+  <div class="move-group">
+    <div class="btn" id="leftBtn">◀</div>
+    <div class="btn" id="rightBtn">▶</div>
+  </div>
+  <div class="action-group">
+    <div class="btn" id="atkBtn">⚔️</div>
+    <div class="btn" id="jumpBtn">⬆️</div>
+  </div>
+</div>
 <script src="background.js"></script>
-<script>
-  const c = document.getElementById('c');
-  const ctx = c.getContext('2d');
-  function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
-  resize(); window.addEventListener('resize', resize);
-
-  let camX = 0;
-  function loop() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    drawBackground(ctx, c, camX);
-    camX += 2;
-    if (camX > 3000) camX = 0;
-    requestAnimationFrame(loop);
-  }
-  loop();
-</script>
+<script src="physics.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
